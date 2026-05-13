@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4">
+            <i class="bi bi-journal-bookmark-fill text-primary"></i>
+            Добро пожаловать в библиотеку!
+        </h1>
+        <p class="lead">Система управления библиотекой</p>
+        <hr class="my-4">
+        
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people-fill text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Управление авторами</h5>
+                        <p class="card-text">Просмотр, добавление, редактирование и удаление авторов</p>
+                        <a asp-controller="Authors" asp-action="Index" class="btn btn-primary">
+                            <i class="bi bi-arrow-right"></i> Перейти
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-book-fill text-success" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Управление книгами</h5>
+                        <p class="card-text">Просмотр, добавление, редактирование и удаление книг</p>
+                        <a asp-controller="Books" asp-action="Index" class="btn btn-success">
+                            <i class="bi bi-arrow-right"></i> Перейти
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-check-circle-fill text-info" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Доступные книги</h5>
+                        <p class="card-text">Просмотр книг, доступных для выдачи</p>
+                        <a asp-controller="Books" asp-action="Available" class="btn btn-info text-white">
+                            <i class="bi bi-arrow-right"></i> Перейти
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-5">
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-light border">
+                    <h5><i class="bi bi-info-circle"></i> О системе</h5>
+                    <p>
+                        Система управления библиотекой позволяет вести учет авторов и их книг.
+                        Поддерживается полный цикл CRUD операций, поиск и фильтрация.
+                    </p>
+                    <p class="mb-0"><strong>Технологии:</strong> ASP.NET Core MVC, Entity Framework Core, Bootstrap 5</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

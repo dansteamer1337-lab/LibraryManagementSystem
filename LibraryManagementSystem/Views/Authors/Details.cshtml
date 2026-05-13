@@ -1,0 +1,136 @@
+﻿@model LibraryManagementSystem.Models.Author
+
+@{
+    ViewData["Title"] = $"Детали автора - {Model.FullName}";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Authors" asp-action="Index">Авторы</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Детали</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">
+                <i class="bi bi-person-badge"></i> @Model.FullName
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-muted">Информация об авторе</h5>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-4">Имя:</dt>
+                        <dd class="col-sm-8">@Model.FirstName</dd>
+
+                        <dt class="col-sm-4">Фамилия:</dt>
+                        <dd class="col-sm-8">@Model.LastName</dd>
+
+                        @if (Model.BirthDate.HasValue)
+                        {
+                            <dt class="col-sm-4">Дата рождения:</dt>
+                            <dd class="col-sm-8">@Model.BirthDate.Value.ToString("dd.MM.yyyy")</dd>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.Email))
+                        {
+                            <dt class="col-sm-4">Email:</dt>
+                            <dd class="col-sm-8">
+                                <a href="mailto:@Model.Email">@Model.Email</a>
+                            </dd>
+                        }
+
+                        <dt class="col-sm-4">Дата создания:</dt>
+                        <dd class="col-sm-8">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                        @if (Model.UpdatedAt.HasValue)
+                        {
+                            <dt class="col-sm-4">Дата обновления:</dt>
+                            <dd class="col-sm-8">@Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</dd>
+                        }
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-muted">Биография</h5>
+                    <hr />
+                    <p>@(string.IsNullOrEmpty(Model.Biography) ? "Биография не указана" : Model.Biography)</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="mt-4">
+                <h5 class="text-muted">
+                    <i class="bi bi-book"></i> Книги автора (@(ViewBag.Books != null ? ((IEnumerable<LibraryManagementSystem.Models.Book>)ViewBag.Books).Count() : 0))
+                </h5>
+                
+                @if (ViewBag.Books != null && ((IEnumerable<LibraryManagementSystem.Models.Book>)ViewBag.Books).Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Название</th>
+                                    <th>Год издания</th>
+                                    <th>Жанр</th>
+                                    <th>Страницы</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var book in ViewBag.Books)
+                                {
+                                    <tr>
+                                        <td>@book.Title</td>
+                                        <td>@(book.PublicationYear?.ToString() ?? "—")</td>
+                                        <td>@(book.Genre ?? "—")</td>
+                                        <td>@(book.PageCount?.ToString() ?? "—")</td>
+                                        <td>
+                                            @if (book.IsAvailable)
+                                            {
+                                                <span class="badge bg-success">Доступна</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Выдана</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> У этого автора пока нет книг.
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="btn-group" role="group">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Редактировать
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Удалить
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Назад к списку
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

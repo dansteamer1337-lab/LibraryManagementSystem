@@ -1,0 +1,77 @@
+﻿@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = $"Удаление - {Model.Title}";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Books" asp-action="Index">Книги</a></li>
+            <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Удаление</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Подтверждение удаления
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Внимание!</strong> Удаление книги необратимо.
+                    </div>
+
+                    <h5>Вы уверены, что хотите удалить эту книгу?</h5>
+                    
+                    <dl class="row mt-4">
+                        <dt class="col-sm-3">Название:</dt>
+                        <dd class="col-sm-9">@Model.Title</dd>
+
+                        <dt class="col-sm-3">Автор:</dt>
+                        <dd class="col-sm-9">@(Model.Author?.FullName ?? "—")</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.ISBN))
+                        {
+                            <dt class="col-sm-3">ISBN:</dt>
+                            <dd class="col-sm-9">@Model.ISBN</dd>
+                        }
+
+                        @if (Model.PublicationYear.HasValue)
+                        {
+                            <dt class="col-sm-3">Год издания:</dt>
+                            <dd class="col-sm-9">@Model.PublicationYear</dd>
+                        }
+
+                        <dt class="col-sm-3">Статус:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.IsAvailable)
+                            {
+                                <span class="badge bg-success">Доступна</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Выдана</span>
+                            }
+                        </dd>
+                    </dl>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Да, удалить
+                        </button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Нет, отмена
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
